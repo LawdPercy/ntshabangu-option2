@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NT Shabangu & Associates – Legal Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D2545;
+    --navy2: #163459;
+    --sky: #E8F0F8;
+    --accent: #1E5FA8;
+    --accent2: #2D74C4;
+    --warm: #F7F4F0;
+    --white: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --light: #F0F4F8;
+    --border: #E2E8F0;
+    --red: #C23B22;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 68px;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-emblem {
+    width: 36px; height: 36px; background: var(--navy); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1rem;
+  }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--navy); }
+  .logo-text span { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 400; color: var(--muted); letter-spacing: 0.08em; }
+  nav ul { list-style: none; display: flex; gap: 32px; align-items: center; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  nav ul a:hover { color: var(--navy); }
+  .nav-btn { background: var(--navy); color: var(--white) !important; padding: 10px 24px; font-weight: 600 !important; border-radius: 2px; transition: background 0.2s !important; }
+  .nav-btn:hover { background: var(--accent) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 68px; }
+  .hero-left { background: var(--navy); display: flex; align-items: center; padding: 80px 6% 80px 5%; }
+  .hero-right { background: var(--sky); display: flex; align-items: center; justify-content: center; padding: 80px 5%; position: relative; overflow: hidden; }
+  .hero-right::before {
+    content: 'NT'; position: absolute; font-family: 'DM Serif Display', serif;
+    font-size: 20rem; color: rgba(13,37,69,0.06); right: -40px; bottom: -60px; line-height: 1;
+    user-select: none; pointer-events: none;
+  }
+  .hero-content { position: relative; }
+  .hero-tag { display: inline-block; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 6px 14px; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 32px; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 4vw, 3.6rem); color: var(--white); line-height: 1.15; margin-bottom: 28px; }
+  .hero h1 em { color: #7BB3E0; font-style: italic; }
+  .hero-left p { color: rgba(255,255,255,0.65); line-height: 1.85; margin-bottom: 40px; font-size: 0.98rem; }
+  .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-white { background: var(--white); color: var(--navy); padding: 14px 30px; font-weight: 600; text-decoration: none; font-size: 0.875rem; border-radius: 2px; transition: background 0.2s; }
+  .btn-white:hover { background: var(--sky); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); padding: 14px 30px; font-weight: 500; text-decoration: none; font-size: 0.875rem; border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: white; color: white; }
+  /* info cards on right */
+  .info-cards { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 2; width: 100%; max-width: 380px; }
+  .info-card { background: var(--white); padding: 28px 24px; border-left: 4px solid var(--navy); box-shadow: 0 4px 20px rgba(13,37,69,0.08); }
+  .info-card h4 { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+  .info-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .info-card .tag { display: inline-block; background: var(--sky); color: var(--accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; padding: 3px 10px; margin-bottom: 12px; text-transform: uppercase; }
+
+  /* STRIPE */
+  .stripe { background: var(--accent); color: white; padding: 20px 5%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .stripe p { font-size: 0.92rem; font-weight: 500; opacity: 0.9; }
+  .stripe a { color: white; border: 1px solid rgba(255,255,255,0.6); padding: 8px 22px; text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; border-radius: 2px; white-space: nowrap; transition: background 0.2s; }
+  .stripe a:hover { background: rgba(255,255,255,0.15); }
+
+  /* SECTIONS */
+  .section { padding: 96px 5%; }
+  .section-warm { background: var(--warm); }
+  .section-light { background: var(--light); }
+  .tag-label { display: inline-block; background: var(--sky); color: var(--accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; margin-bottom: 20px; }
+  .section-heading { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--navy); margin-bottom: 12px; line-height: 1.2; }
+  .section-sub { color: var(--muted); font-size: 0.98rem; line-height: 1.8; max-width: 540px; }
+
+  /* ABOUT */
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 56px; }
+  .about-right p { color: var(--muted); line-height: 1.9; margin-bottom: 18px; font-size: 0.95rem; }
+  .pillar-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
+  .pillar { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .pillar:last-child { border-bottom: none; }
+  .pillar-icon { width: 40px; height: 40px; background: var(--navy); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .pillar h4 { color: var(--navy); font-size: 0.92rem; font-weight: 600; margin-bottom: 5px; }
+  .pillar p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+  .about-visual { background: var(--navy); padding: 48px 40px; color: white; position: relative; overflow: hidden; }
+  .about-visual::after {
+    content: ''; position: absolute; right: -30px; bottom: -30px;
+    width: 160px; height: 160px; border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .about-visual h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 24px; line-height: 1.3; }
+  .stat-row { display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
+  .astat { }
+  .astat-n { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: #7BB3E0; display: block; }
+  .astat-l { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; display: block; }
+  .about-visual p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.8; }
+
+  /* PRACTICE */
+  .practice-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 24px; }
+  .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pcard { background: var(--white); border: 1px solid var(--border); padding: 36px 28px; border-radius: 2px; transition: box-shadow 0.2s, border-color 0.2s; }
+  .pcard:hover { box-shadow: 0 8px 32px rgba(13,37,69,0.1); border-color: var(--accent); }
+  .pcard-num { font-family: 'DM Serif Display', serif; font-size: 0.85rem; color: var(--accent); opacity: 0.5; margin-bottom: 16px; display: block; }
+  .pcard h3 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--navy); margin-bottom: 14px; }
+  .pcard p { color: var(--muted); font-size: 0.875rem; line-height: 1.8; }
+
+  /* TEAM */
+  .team-card { display: grid; grid-template-columns: 320px 1fr; gap: 60px; align-items: start; background: var(--white); border: 1px solid var(--border); padding: 56px; margin-top: 48px; }
+  .team-portrait { background: var(--navy); aspect-ratio: 3/4; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .portrait-initials { font-family: 'DM Serif Display', serif; font-size: 5rem; color: rgba(255,255,255,0.2); }
+  .portrait-name-block { text-align: center; color: white; margin-top: 16px; }
+  .portrait-name-block strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .portrait-name-block span { font-size: 0.75rem; opacity: 0.5; letter-spacing: 0.1em; text-transform: uppercase; }
+  .team-bio h3 { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 8px; }
+  .team-bio .role { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-bottom: 28px; display: block; }
+  .team-bio p { color: var(--muted); line-height: 1.9; margin-bottom: 16px; font-size: 0.95rem; }
+  .creds { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cred { background: var(--light); padding: 14px 16px; }
+  .cred p { font-size: 0.82rem; color: var(--navy); font-weight: 500; margin: 0; }
+
+  /* TESTIMONIALS */
+  .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .tcard { background: var(--white); border: 1px solid var(--border); padding: 36px 28px; }
+  .stars { color: var(--accent); font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 20px; }
+  .tcard blockquote { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1rem; color: var(--navy); line-height: 1.7; margin-bottom: 24px; }
+  .tclient { display: flex; align-items: center; gap: 12px; }
+  .tclient-avatar { width: 36px; height: 36px; background: var(--sky); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: var(--accent); }
+  .tclient-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+  .tclient-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; margin-top: 56px; }
+  .contact-left h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 20px; }
+  .contact-left p { color: var(--muted); line-height: 1.85; margin-bottom: 32px; font-size: 0.92rem; }
+  .contact-detail2 { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 24px; }
+  .contact-icon { width: 38px; height: 38px; background: var(--sky); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-icon-text { }
+  .contact-icon-text strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--navy); margin-bottom: 4px; }
+  .contact-icon-text p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .cform { display: flex; flex-direction: column; gap: 14px; }
+  .cform input, .cform select, .cform textarea {
+    border: 1px solid var(--border); padding: 13px 16px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--text); outline: none; border-radius: 2px; transition: border-color 0.2s;
+    background: var(--white);
+  }
+  .cform input:focus, .cform select:focus, .cform textarea:focus { border-color: var(--accent); }
+  .cform textarea { min-height: 120px; resize: vertical; }
+  .cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cform button { background: var(--navy); color: white; border: none; padding: 16px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.875rem; cursor: pointer; letter-spacing: 0.06em; border-radius: 2px; transition: background 0.2s; }
+  .cform button:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 48px 5% 32px; }
+  .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand { }
+  .footer-brand-name { font-family: 'DM Serif Display', serif; color: white; font-size: 1.1rem; margin-bottom: 12px; display: block; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+  .footer-col h5 { color: white; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: white; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 0.8rem; }
+
+  /* HAMBURGER */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); transition: all 0.3s; border-radius: 2px; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+    background: var(--white); z-index: 99; flex-direction: column;
+    padding: 32px 5%; gap: 0; overflow-y: auto; border-top: 1px solid var(--border);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.2rem; font-weight: 500; padding: 18px 0; border-bottom: 1px solid var(--border); letter-spacing: 0.04em; }
+  .mobile-menu a:last-child { margin-top: 24px; background: var(--navy); color: white; text-align: center; padding: 16px; border: none; font-weight: 600; border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { padding: 48px 5%; min-height: 360px; }
+    .hero-left { padding: 64px 5%; }
+    .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+    .practice-grid, .tgrid { grid-template-columns: 1fr; }
+    .team-card { grid-template-columns: 1fr; padding: 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    nav ul { display: none; }
+    .hamburger { display: flex; }
+    .creds { grid-template-columns: 1fr; }
+    .cform-row { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .section { padding: 64px 5%; }
+    .hero h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+    .hero-cta-row { flex-direction: column; }
+    .btn-white, .btn-ghost { text-align: center; }
+    .stripe { flex-direction: column; text-align: center; }
+    .practice-intro { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    .info-cards { gap: 14px; }
+    .hero-right::before { font-size: 12rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-emblem">NT</div>
+    <div class="logo-text">NT Shabangu & Associates <span>Attorneys · Notaries · Conveyancers</span></div>
+  </div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#practice">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact" class="nav-btn">Book Consultation</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#practice" onclick="closeMenu()">Services</a>
+  <a href="#team" onclick="closeMenu()">Team</a>
+  <a href="#contact" onclick="closeMenu()">Book Consultation</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-content">
+      <div class="hero-tag">Attorneys · Notaries · Conveyancers</div>
+      <h1>Your Legal <em>Advocates</em> In South Africa</h1>
+      <p>NT Shabangu and Associates delivers expert legal counsel across civil litigation, property, family law, and commercial matters — with the personal attention every client deserves.</p>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn-white">Book a Free Consultation</a>
+        <a href="#practice" class="btn-ghost">View Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="info-cards">
+      <div class="info-card">
+        <span class="tag">✓ Full Service</span>
+        <h4>One Firm. Complete Legal Cover.</h4>
+        <p>From your first property purchase to your estate — we handle every legal milestone with care and expertise.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">✓ Admitted Conveyancer</span>
+        <h4>Property Transfers & Bonds</h4>
+        <p>Registered conveyancers handling residential and commercial property transactions across South Africa.</p>
+      </div>
+      <div class="info-card">
+        <span class="tag">✓ 15+ Years</span>
+        <h4>Proven Track Record</h4>
+        <p>Hundreds of successfully resolved matters. Trusted by individuals, families and businesses alike.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIPE -->
+<div class="stripe">
+  <p>📞 Ready to take the next step? Your consultation is the first step toward resolution.</p>
+  <a href="#contact">Get in Touch Today</a>
+</div>
+
+<!-- ABOUT -->
+<section class="section section-warm" id="about">
+  <div class="about-layout">
+    <div>
+      <span class="tag-label">About the Firm</span>
+      <h2 class="section-heading">Committed to Your Rights. Dedicated to Your Outcome.</h2>
+      <div class="pillar-list">
+        <div class="pillar">
+          <div class="pillar-icon">01</div>
+          <div>
+            <h4>Client-Centred Practice</h4>
+            <p>Every legal matter is approached with a deep understanding of the human context — not just the legal technicality. We make your goals our goals.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">02</div>
+          <div>
+            <h4>Strategic Thinking</h4>
+            <p>We apply rigorous legal analysis to develop strategies that anticipate challenges and position our clients for the best possible outcomes.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">03</div>
+          <div>
+            <h4>Clear Communication</h4>
+            <p>Legal matters can be complex — we make sure you understand every development and every option available to you, in plain language.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <h3>Serving South African clients with integrity since our founding.</h3>
+      <p>NT Shabangu and Associates is a proudly South African law firm, committed to transforming the legal landscape by making quality legal services accessible to all.</p>
+      <p style="margin-top: 16px;">We are admitted attorneys, notaries, and conveyancers — giving our clients the benefit of broad expertise from a single, trusted firm.</p>
+      <div class="stat-row">
+        <div class="astat">
+          <span class="astat-n">15+</span>
+          <span class="astat-l">Years Active</span>
+        </div>
+        <div class="astat">
+          <span class="astat-n">500+</span>
+          <span class="astat-l">Clients Served</span>
+        </div>
+        <div class="astat">
+          <span class="astat-n">6</span>
+          <span class="astat-l">Practice Areas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section class="section" id="practice">
+  <div class="practice-intro">
+    <div>
+      <span class="tag-label">Our Services</span>
+      <h2 class="section-heading">Legal Services We Offer</h2>
+    </div>
+    <p class="section-sub" style="max-width: 360px;">We offer a comprehensive range of legal services — from complex litigation to everyday legal needs.</p>
+  </div>
+  <div class="practice-grid">
+    <div class="pcard">
+      <span class="pcard-num">01</span>
+      <h3>Civil Litigation</h3>
+      <p>High Court and Magistrate's Court representation for contractual, delictual, and enforcement matters. We fight for your rights with skill and tenacity.</p>
+    </div>
+    <div class="pcard">
+      <span class="pcard-num">02</span>
+      <h3>Property & Conveyancing</h3>
+      <p>Full conveyancing services including transfers, bond registrations, cancellations, and property dispute resolution by admitted conveyancers.</p>
+    </div>
+    <div class="pcard">
+      <span class="pcard-num">03</span>
+      <h3>Family Law</h3>
+      <p>Divorce, maintenance, child custody, adoption, and domestic violence matters handled with the sensitivity and expertise these situations demand.</p>
+    </div>
+    <div class="pcard">
+      <span class="pcard-num">04</span>
+      <h3>Wills & Estates</h3>
+      <p>Drafting of wills, deceased estate administration, letters of executorship, and trust formation to protect what matters most to you.</p>
+    </div>
+    <div class="pcard">
+      <span class="pcard-num">05</span>
+      <h3>Labour Law</h3>
+      <p>CCMA referrals, Labour Court appearances, unfair dismissal disputes, retrenchment advice, and employment contract review for employers and employees.</p>
+    </div>
+    <div class="pcard">
+      <span class="pcard-num">06</span>
+      <h3>Commercial Law</h3>
+      <p>Business contracts, company formation, compliance, mergers, shareholder agreements, and ongoing commercial advisory for businesses of all sizes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section section-light" id="team">
+  <span class="tag-label">The Team</span>
+  <h2 class="section-heading">Meet the Principal Attorney</h2>
+  <div class="team-card">
+    <div class="team-portrait">
+      <div class="portrait-initials">NT</div>
+      <div class="portrait-name-block">
+        <strong>N.T. Shabangu</strong>
+        <span>Principal Attorney</span>
+      </div>
+    </div>
+    <div class="team-bio">
+      <h3>N.T. Shabangu</h3>
+      <span class="role">Principal Attorney · Notary Public · Conveyancer</span>
+      <p>N.T. Shabangu is an admitted attorney of the High Court of South Africa, with extensive experience across civil litigation, property law, family matters, and commercial transactions spanning more than fifteen years.</p>
+      <p>His practice is defined by a commitment to understanding each client's unique circumstances and delivering solutions that are both legally sound and practically meaningful. He is known among peers and clients alike for his thoroughness, strategic clarity, and genuine care for those he represents.</p>
+      <p>As an admitted Notary and Conveyancer, he offers clients a complete legal service — from drafting contracts and wills to managing property transactions and appearing before the highest courts.</p>
+      <div class="creds">
+        <div class="cred"><p>LLB – University of Limpopo</p></div>
+        <div class="cred"><p>Admitted Attorney of the High Court</p></div>
+        <div class="cred"><p>Admitted Notary Public</p></div>
+        <div class="cred"><p>Admitted Conveyancer</p></div>
+        <div class="cred"><p>Member, Law Society of South Africa</p></div>
+        <div class="cred"><p>15+ Years of Practice</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <span class="tag-label">Client Testimonials</span>
+  <h2 class="section-heading">What Our Clients Say</h2>
+  <div class="tgrid">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Professional, thorough, and genuinely caring. NT Shabangu guided us through a complex property transfer — he handled every complication with calm expertise."</blockquote>
+      <div class="tclient">
+        <div class="tclient-avatar">TM</div>
+        <div>
+          <p class="tclient-name">Thabo M.</p>
+          <p class="tclient-role">Property Client · Pretoria</p>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <blockquote>"During my divorce, NT Shabangu was my rock. He was honest, direct, and made sure my children's needs were prioritised throughout the process."</blockquote>
+      <div class="tclient">
+        <div class="tclient-avatar">LK</div>
+        <div>
+          <p class="tclient-name">Lerato K.</p>
+          <p class="tclient-role">Family Law Client · Johannesburg</p>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Our business faced a serious contract dispute. NT Shabangu's strategy was decisive and effective. We wouldn't hesitate to use his services again."</blockquote>
+      <div class="tclient">
+        <div class="tclient-avatar">SN</div>
+        <div>
+          <p class="tclient-name">Sipho N.</p>
+          <p class="tclient-role">Commercial Client · Mpumalanga</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-warm" id="contact">
+  <span class="tag-label">Contact Us</span>
+  <h2 class="section-heading">Book Your Consultation</h2>
+  <div class="contact-layout">
+    <div class="contact-left">
+      <h3>We are ready to help you today.</h3>
+      <p>Whether you have an urgent legal matter or simply want to understand your rights, our team is here. Send us a message and we will respond within 24 hours.</p>
+      <div class="contact-detail2">
+        <div class="contact-icon">📞</div>
+        <div class="contact-icon-text">
+          <strong>Telephone</strong>
+          <p>+27 (0)__ ___ ____</p>
+        </div>
+      </div>
+      <div class="contact-detail2">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-icon-text">
+          <strong>Email</strong>
+          <p>info@ntshabangu.co.za</p>
+        </div>
+      </div>
+      <div class="contact-detail2">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-icon-text">
+          <strong>Office Hours</strong>
+          <p>Monday – Friday: 08:00 – 17:00<br>Saturday: By Appointment Only</p>
+        </div>
+      </div>
+    </div>
+    <div class="cform">
+      <div class="cform-row">
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+      </div>
+      <input type="tel" placeholder="Phone Number">
+      <select>
+        <option value="" disabled selected>Select Area of Law</option>
+        <option>Civil Litigation</option>
+        <option>Property & Conveyancing</option>
+        <option>Family Law</option>
+        <option>Wills & Estates</option>
+        <option>Labour Law</option>
+        <option>Commercial Law</option>
+        <option>Other / Not Sure</option>
+      </select>
+      <textarea placeholder="Briefly describe your legal matter..."></textarea>
+      <button type="button">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand-name">NT Shabangu & Associates</span>
+      <p>A full-service South African law firm committed to delivering accessible, high-quality legal services to individuals and businesses across the country.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Practice Areas</h5>
+      <ul>
+        <li><a href="#practice">Civil Litigation</a></li>
+        <li><a href="#practice">Property Law</a></li>
+        <li><a href="#practice">Family Law</a></li>
+        <li><a href="#practice">Wills & Estates</a></li>
+        <li><a href="#practice">Labour Law</a></li>
+        <li><a href="#practice">Commercial Law</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 NT Shabangu and Associates. All rights reserved.</p>
+    <p>Admitted Attorneys · Notaries · Conveyancers · South Africa</p>
+  </div>
+</footer>
+
+<script>
+const btn = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+btn.addEventListener('click', () => {
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu() {
+  btn.classList.remove('open');
+  menu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
